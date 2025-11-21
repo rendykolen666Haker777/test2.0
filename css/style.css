@@ -1,0 +1,992 @@
+/* Все базовые стили и переменные */
+:root {
+    --primary: #1A2A3A;
+    --primary-dark: #0F1A24;
+    --primary-light: #2A3A4A;
+    --accent-1: #00A3FF;
+    --accent-1-dark: #0088D4;
+    --accent-1-light: #33B5FF;
+    --accent-2: #00F5FF;
+    --accent-2-dark: #00CED1;
+    --accent-2-light: #66F8FF;
+    --accent-3: #C0C0C0;
+    --accent-3-dark: #A0A0A0;
+    --accent-3-light: #E0E0E0;
+    --background: #0a0e17;
+    --background-light: #131a2a;
+    --card-bg: rgba(26, 42, 58, 0.95);
+    --card-border: rgba(0, 163, 255, 0.3);
+    --text: #FFFFFF;
+    --text-secondary: #C0C0C0;
+    --success: #4CAF50;
+    --danger: #F44336;
+    --warning: #FF9800;
+    --gold: #FFD700;
+    --silver: #C0C0C0;
+    --bronze: #CD7F32;
+    --info: #2196F3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Стили для страниц бонусов, кешбэка и профиля */
+.page-section {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: var(--accent-1);
+    transform: translateX(-3px);
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-1);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 25px;
+    background: var(--card-bg);
+    border-radius: 30px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(0, 163, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+.balance-card {
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.balance-amount {
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-align: center;
+    background: linear-gradient(45deg, var(--accent-1), var(--accent-2), var(--accent-1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 20px rgba(0, 163, 255, 0.4);
+    animation: pulse 2s infinite, glow 3s infinite alternate;
+    position: relative;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 8px rgba(0, 163, 255, 0.6)); }
+    to { filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.9)); }
+}
+
+.games-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.games-nav-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.nav-item {
+    text-align: center;
+    padding: 15px 5px;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.nav-item.active {
+    background: linear-gradient(145deg, var(--accent-1), var(--accent-1-dark));
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 163, 255, 0.4);
+}
+
+.menu-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+    z-index: 100;
+    color: var(--accent-1);
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+    background: var(--accent-1);
+    color: white;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -80%;
+    width: 80%;
+    height: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+    transition: right 0.4s ease;
+    z-index: 99;
+    padding: 80px 20px 20px;
+    overflow-y: auto;
+    border-left: 1px solid var(--card-border);
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 98;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    background: linear-gradient(145deg, var(--accent-1), var(--accent-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.menu-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.menu-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.menu-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: var(--accent-1);
+}
+
+.menu-button-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--accent-1), var(--accent-1-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Улучшенные фоновые эмодзи */
+.floating-emojis {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.1;
+    animation: floatDown linear infinite;
+    user-select: none;
+}
+
+@keyframes floatDown {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.1;
+    }
+    90% {
+        opacity: 0.1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Улучшенные уведомления */
+.notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    padding: 18px 30px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.5s ease;
+    max-width: 350px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notification.success {
+    background: rgba(76, 175, 80, 0.9);
+}
+
+.notification.error {
+    background: rgba(244, 67, 54, 0.9);
+}
+
+.notification.info {
+    background: rgba(33, 150, 243, 0.9);
+}
+
+/* Конфетти и анимации */
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-1);
+    top: 0;
+    opacity: 0;
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.money-rain {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 1002;
+    pointer-events: none;
+    animation: moneyRain 3s linear forwards;
+}
+
+@keyframes moneyRain {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Анимация для баланса при выигрыше */
+.win-animation {
+    animation: balanceWin 0.6s ease-in-out;
+}
+
+@keyframes balanceWin {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Стили для секции профиля */
+.profile-section {
+    margin-top: 20px;
+}
+
+.profile-avatar-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    background: linear-gradient(145deg, var(--accent-1), var(--accent-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar-edit {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 5px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.profile-avatar:hover .profile-avatar-edit {
+    opacity: 1;
+}
+
+.profile-info {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.profile-info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-info-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.profile-info-label {
+    color: var(--text-secondary);
+}
+
+.profile-info-value {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.profile-secret-word {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+}
+
+.profile-secret-word-label {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.profile-secret-word-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent-2);
+    margin-bottom: 15px;
+    word-break: break-all;
+}
+
+.profile-secret-word-note {
+    font-size: 0.8rem;
+    color: var(--warning);
+    line-height: 1.4;
+    background: rgba(255, 193, 7, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--warning);
+}
+
+/* Стили для секций бонусов и кешбэка */
+.promo-input-container {
+    margin-bottom: 25px;
+}
+
+.promo-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--card-border);
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.promo-input:focus {
+    border-color: var(--accent-1);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
+}
+
+.promo-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.activate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(145deg, var(--accent-1), var(--accent-1-dark));
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.activate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 163, 255, 0.5);
+}
+
+/* Стили для формы создания промокода */
+.create-promo-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.create-promo-title {
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--accent-1);
+    font-weight: bold;
+}
+
+.create-promo-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--card-border);
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.create-promo-input:focus {
+    border-color: var(--accent-1);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
+}
+
+.create-promo-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.create-promo-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(145deg, var(--success), #45a049);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.create-promo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.5);
+}
+
+.daily-bonus-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}
+
+.daily-bonus-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--accent-1);
+}
+
+.daily-bonus-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-2);
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.claim-bonus-btn {
+    padding: 15px 30px;
+    background: linear-gradient(145deg, var(--accent-2), var(--accent-2-dark));
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.claim-bonus-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 245, 255, 0.5);
+}
+
+.claim-bonus-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cashback-info {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}
+
+.cashback-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cashback-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+}
+
+.cashback-levels-container {
+    position: relative;
+    margin-top: 25px;
+}
+
+.cashback-levels-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cashback-levels-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.cashback-levels-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.cashback-levels-scroll::-webkit-scrollbar-thumb {
+    background: var(--accent-1);
+    border-radius: 3px;
+}
+
+.level-item {
+    min-width: 200px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.level-item.current {
+    background: rgba(0, 163, 255, 0.2);
+    border-color: var(--accent-1);
+    box-shadow: 0 0 15px rgba(0, 163, 255, 0.3);
+}
+
+.level-item.completed {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: var(--success);
+}
+
+.level-number {
+    font-weight: bold;
+    color: var(--accent-1);
+}
+
+.level-percent {
+    font-weight: bold;
+    color: var(--accent-2);
+}
+
+.level-requirement {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.cashback-claim-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid var(--warning);
+    border-radius: 15px;
+    text-align: center;
+    color: var(--warning);
+}
+
+/* Стили для страниц депозита и вывода */
+.deposit-method {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}
+
+.deposit-method-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--accent-1);
+}
+
+.deposit-input-group {
+    margin-bottom: 20px;
+}
+
+.deposit-input-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.deposit-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--card-border);
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.deposit-input:focus {
+    border-color: var(--accent-1);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
+}
+
+.deposit-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.deposit-limits {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 20px 0;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}
+
+.payment-info {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.payment-info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.payment-info-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.payment-info-label {
+    color: var(--text-secondary);
+}
+
+.payment-info-value {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.copy-button {
+    background: var(--accent-1);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.copy-button:hover {
+    background: var(--accent-1-dark);
+}
+
+.payment-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid var(--warning);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    color: var(--warning);
+    line-height: 1.5;
+}
+
+.file-upload {
+    margin: 20px 0;
+}
+
+.file-upload-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.file-upload-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed var(--card-border);
+    border-radius: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.file-upload-input:hover {
+    border-color: var(--accent-1);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.file-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.file-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+}
+
+.withdraw-input-group {
+    margin-bottom: 20px;
+}
+
+.withdraw-input-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.withdraw-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--card-border);
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.withdraw-input:focus {
+    border-color: var(--accent-1);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
+}
+
+.withdraw-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.withdraw-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid var(--warning);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: center;
+    color: var(--warning);
+    line-height: 1.5;
+}
+
+.withdraw-limits {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}

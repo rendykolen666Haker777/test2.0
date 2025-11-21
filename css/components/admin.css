@@ -1,0 +1,92 @@
+.admin-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 5px;
+    border: 1px solid var(--card-border);
+}
+
+.admin-tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.admin-tab.active {
+    background: var(--accent-1);
+    color: white;
+}
+
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.request-item {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.request-user {
+    font-weight: bold;
+    color: var(--accent-1);
+}
+
+.request-amount {
+    font-weight: bold;
+    color: var(--accent-2);
+}
+
+.request-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.request-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.approve-btn {
+    background: var(--success);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.approve-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--accent-1);
+}

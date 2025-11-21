@@ -1,0 +1,85 @@
+/* Адаптивность */
+@media (max-width: 550px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .side-menu {
+        width: 80%;
+        right: -80%;
+    }
+    
+    .game-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .balance-amount {
+        font-size: 2.8rem;
+    }
+    
+    .slot-reel, .dice {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+
+    .bonus-slot-reel {
+        width: 55px;
+        height: 55px;
+        font-size: 2rem;
+    }
+    
+    .bet-controls {
+        flex-direction: column;
+        gap: 18px;
+    }
+    
+    .bet-amount {
+        width: 100%;
+    }
+
+    .roulette-wheel-container {
+        width: 250px;
+        height: 250px;
+    }
+
+    .roulette-number {
+        transform-origin: 125px 125px;
+    }
+
+    .blackjack-card {
+        width: 60px;
+        height: 90px;
+    }
+
+    .roulette-bets {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mines-cell {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .mines-bet-option {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .mines-multiplier {
+        font-size: 1.5rem;
+    }
+
+    .high-low-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .games-nav {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .level-item {
+        min-width: 180px;
+    }
+}
